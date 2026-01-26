@@ -1,0 +1,175 @@
+{
+  "name": "Customer Feedback Workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "customer-feedback",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "a19e083a-a23b-41b7-91a9-1e4ecf0b0335",
+      "name": "Webhook",
+      "webhookId": "e921df03-20d4-45fe-932c-608def9d0247"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1m29vaf3hzTeyLN7b_cs8U3tdRv8mkA0qpHC-WDhGTZY",
+          "mode": "list",
+          "cachedResultName": "Customer Feedback",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1m29vaf3hzTeyLN7b_cs8U3tdRv8mkA0qpHC-WDhGTZY/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1m29vaf3hzTeyLN7b_cs8U3tdRv8mkA0qpHC-WDhGTZY/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Name": "={{$json[\"name\"]}}",
+            "Email": "={{$json[\"email\"]}}",
+            "Feedback": "={{$json[\"feedback\"]}}",
+            "Date": "={{$now}}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Feedback",
+              "displayName": "Feedback",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -256,
+        0
+      ],
+      "id": "39010d55-8484-4574-84a1-fadb9502c5cf",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "1xBXQxUbmx9RO6fw",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fromEmail": "sravyaduvvuri2207@gmail.com",
+        "toEmail": "={{ $json.Email }}\n",
+        "subject": "Thank you for your feedback",
+        "html": "=<p>Hello {{ $json.Name }},</p>\n\n<p>Thank you for your feedback:</p>\n\n<p><b>{{ $json.Feedback }}</b></p>\n\n<p>We appreciate your time!</p>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        96,
+        144
+      ],
+      "id": "666a83ef-747d-46bd-9271-0d98a9017048",
+      "name": "Send email",
+      "webhookId": "e6f3c2d5-8a92-402d-83c9-270be198c9b1",
+      "credentials": {
+        "smtp": {
+          "id": "ro57frGFM8yqLgyb",
+          "name": "SMTP account"
+        }
+      }
+    }
+  ],
+  "pinData": {
+    "Webhook": [
+      {
+        "json": {
+          "name": "Sravya",
+          "email": "rohitisspeed@gmail.com",
+          "feedback": "This is a test feedback"
+        }
+      }
+    ]
+  },
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Send email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "versionId": "96eae078-9036-4f71-b1e2-710010513422",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "34b9d778dcd024be942af86745aa2ff403b06a99fdb16dc09221b3f5b2e9843b"
+  },
+  "id": "kKiNzVIn58jhnvw8ZAeti",
+  "tags": []
+}
